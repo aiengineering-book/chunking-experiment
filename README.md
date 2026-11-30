@@ -38,6 +38,21 @@ npm run answer -- --budget 5000 --sample 100 --strategies fixed,recursive,semant
 
 **Questions:** 849 of the 1,005 dev questions. 60 had no answer at all, and 96 were answered only from a table or figure, which no text chunker can retrieve.
 
+## Results
+
+Retrieval (849 questions) is in `results/retrieval.json` and `results/span-check.json`.
+
+Answering: 200 questions (every 4th-ish question, fixed), 5,000-char budget, `deepseek-flash`, temperature 0, scored with QASPER token F1 (best over annotators). 95% bootstrap intervals; differences are paired over the same questions.
+
+| Strategy | Answer F1 | vs recursive | Evidence found in sample | "Unanswerable" replies |
+|---|---|---|---|---|
+| recursive | 0.379 [0.323, 0.434] | baseline | 86 / 200 | 53 |
+| hier-paragraph | 0.406 [0.347, 0.465] | +0.027 [−0.023, 0.075] | 117 / 200 | 51 |
+| semantic (0.7) | 0.406 [0.346, 0.463] | +0.027 [−0.022, 0.073] | 57 / 200 | 47 |
+| hier-parent | 0.339 [0.283, 0.393] | −0.040 [−0.088, 0.004] | 100 / 200 | 66 |
+
+None of the differences is significant at 200 questions. Full output: `results/answers.log`, `results/answers-5000-200.json`, per-question answers in `results/answers/`.
+
 ## The strategies
 
 | Name | Book strategy | What is embedded | What the model gets |

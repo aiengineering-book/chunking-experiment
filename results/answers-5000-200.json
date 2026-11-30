@@ -1,0 +1,35 @@
+{
+  "model": "deepseek-flash",
+  "budget": 5000,
+  "sampleSize": 200,
+  "summary": [
+    {
+      "strategy": "recursive",
+      "answer F1": "0.379 [0.323, 0.434]",
+      "prompt tokens": 227748,
+      "completion tokens": 1639,
+      "F1 vs recursive (paired)": "baseline"
+    },
+    {
+      "strategy": "hier-paragraph",
+      "answer F1": "0.406 [0.347, 0.465]",
+      "prompt tokens": 228693,
+      "completion tokens": 1553,
+      "F1 vs recursive (paired)": "+0.027 [-0.023, 0.075]"
+    },
+    {
+      "strategy": "semantic",
+      "answer F1": "0.406 [0.346, 0.463]",
+      "prompt tokens": 232095,
+      "completion tokens": 1638,
+      "F1 vs recursive (paired)": "+0.027 [-0.022, 0.073]"
+    },
+    {
+      "strategy": "hier-parent",
+      "answer F1": "0.339 [0.283, 0.393]",
+      "prompt tokens": 224393,
+      "completion tokens": 1669,
+      "F1 vs recursive (paired)": "-0.040 [-0.088, 0.004]"
+    }
+  ]
+}
