@@ -1,0 +1,113 @@
+[retrieval] 281 papers, 849 questions (skipped: 60 unanswerable, 96 with table/figure evidence only), model nomic-embed-text, budgets 2000/5000
+[fixed] done {
+  description: 'fixed size, 1,000 chars, 200 overlap',
+  chunks: 8293,
+  'median chars': 1000,
+  'p90 chars': 1000,
+  'max chars': 1000,
+  'chunks not verbatim in paper': 0,
+  'embedding inputs': 8293,
+  'newly computed': 0,
+  seconds: 2
+}
+[recursive] done {
+  description: 'recursive, 1,000 chars, 200 overlap',
+  chunks: 11796,
+  'median chars': 799,
+  'p90 chars': 1175,
+  'max chars': 4922,
+  'chunks not verbatim in paper': 0,
+  'embedding inputs': 11929,
+  'newly computed': 0,
+  seconds: 1
+}
+[semantic] done {
+  description: 'semantic, threshold 0.7, max 1,500 chars',
+  chunks: 31495,
+  'median chars': 118,
+  'p90 chars': 516,
+  'max chars': 4721,
+  'chunks not verbatim in paper': 1237,
+  'embedding inputs': 92701,
+  'newly computed': 0,
+  seconds: 1
+}
+[semantic-0.6] done {
+  description: 'semantic, threshold 0.6 (tuned for nomic-embed-text)',
+  chunks: 12625,
+  'median chars': 318,
+  'p90 chars': 1516,
+  'max chars': 4721,
+  'chunks not verbatim in paper': 2448,
+  'embedding inputs': 72602,
+  'newly computed': 7063,
+  seconds: 116
+}
+[hier-paragraph] done {
+  description: 'hierarchical, paragraph chunks',
+  chunks: 17309,
+  'median chars': 291,
+  'p90 chars': 879,
+  'max chars': 4721,
+  'chunks not verbatim in paper': 0,
+  'embedding inputs': 17417,
+  'newly computed': 0,
+  seconds: 1
+}
+[hier-section] done {
+  description: 'hierarchical, section chunks',
+  chunks: 4272,
+  'median chars': 1116,
+  'p90 chars': 3356,
+  'max chars': 37719,
+  'chunks not verbatim in paper': 0,
+  'embedding inputs': 4272,
+  'newly computed': 0,
+  seconds: 1
+}
+[hier-parent] done {
+  description: 'hierarchical, match paragraph, return its section',
+  chunks: 4272,
+  'median chars': 1116,
+  'p90 chars': 3356,
+  'max chars': 37719,
+  'chunks not verbatim in paper': 0,
+  'embedding inputs': 17417,
+  'newly computed': 0,
+  seconds: 1
+}
+
+Chunks per strategy:
+┌────────────────┬────────────────────────────────────────────────────────┬────────┬──────────────┬───────────┬───────────┬──────────────────────────────┬──────────────────┬────────────────┬─────────┐
+│ (index)        │ description                                            │ chunks │ median chars │ p90 chars │ max chars │ chunks not verbatim in paper │ embedding inputs │ newly computed │ seconds │
+├────────────────┼────────────────────────────────────────────────────────┼────────┼──────────────┼───────────┼───────────┼──────────────────────────────┼──────────────────┼────────────────┼─────────┤
+│ fixed          │ 'fixed size, 1,000 chars, 200 overlap'                 │ 8293   │ 1000         │ 1000      │ 1000      │ 0                            │ 8293             │ 0              │ 2       │
+│ recursive      │ 'recursive, 1,000 chars, 200 overlap'                  │ 11796  │ 799          │ 1175      │ 4922      │ 0                            │ 11929            │ 0              │ 1       │
+│ semantic       │ 'semantic, threshold 0.7, max 1,500 chars'             │ 31495  │ 118          │ 516       │ 4721      │ 1237                         │ 92701            │ 0              │ 1       │
+│ semantic-0.6   │ 'semantic, threshold 0.6 (tuned for nomic-embed-text)' │ 12625  │ 318          │ 1516      │ 4721      │ 2448                         │ 72602            │ 7063           │ 116     │
+│ hier-paragraph │ 'hierarchical, paragraph chunks'                       │ 17309  │ 291          │ 879       │ 4721      │ 0                            │ 17417            │ 0              │ 1       │
+│ hier-section   │ 'hierarchical, section chunks'                         │ 4272   │ 1116         │ 3356      │ 37719     │ 0                            │ 4272             │ 0              │ 1       │
+│ hier-parent    │ 'hierarchical, match paragraph, return its section'    │ 4272   │ 1116         │ 3356      │ 37719     │ 0                            │ 17417            │ 0              │ 1       │
+└────────────────┴────────────────────────────────────────────────────────┴────────┴──────────────┴───────────┴───────────┴──────────────────────────────┴──────────────────┴────────────────┴─────────┘
+
+Retrieval within each question's paper, 849 questions. 95% bootstrap intervals.
+┌─────────┬────────┬──────────────────┬──────────────────────┬────────────────────────┬──────────────────────────────────┬───────────┐
+│ (index) │ budget │ strategy         │ evidence coverage    │ evidence found (>=80%) │ found vs recursive (pts, paired) │ unlocated │
+├─────────┼────────┼──────────────────┼──────────────────────┼────────────────────────┼──────────────────────────────────┼───────────┤
+│ 0       │ 2000   │ 'fixed'          │ '34.2% [31.6, 37.0]' │ '22.7% [19.9, 25.4]'   │ '-3.7 [-6.5, -0.9]'              │ 0         │
+│ 1       │ 2000   │ 'recursive'      │ '36.5% [33.8, 39.4]' │ '26.4% [23.6, 29.2]'   │ 'baseline'                       │ 0         │
+│ 2       │ 2000   │ 'semantic'       │ '32.9% [30.7, 35.3]' │ '14.0% [11.8, 16.5]'   │ '-12.4 [-15.5, -9.2]'            │ 0         │
+│ 3       │ 2000   │ 'semantic-0.6'   │ '34.9% [32.3, 37.6]' │ '22.9% [20.1, 25.7]'   │ '-3.5 [-6.9, -0.5]'              │ 0         │
+│ 4       │ 2000   │ 'hier-paragraph' │ '43.5% [40.5, 46.5]' │ '36.9% [33.7, 40.2]'   │ '+10.5 [7.3, 13.5]'              │ 0         │
+│ 5       │ 2000   │ 'hier-section'   │ '37.2% [34.1, 40.2]' │ '31.3% [28.3, 34.5]'   │ '+4.9 [1.8, 8.4]'                │ 0         │
+│ 6       │ 2000   │ 'hier-parent'    │ '35.0% [32.2, 38.0]' │ '29.7% [26.7, 32.7]'   │ '+3.3 [0.0, 6.4]'                │ 0         │
+│ 7       │ 5000   │ 'fixed'          │ '54.2% [51.3, 57.0]' │ '40.3% [37.0, 43.6]'   │ '-9.0 [-11.9, -6.0]'             │ 0         │
+│ 8       │ 5000   │ 'recursive'      │ '58.2% [55.3, 61.1]' │ '49.2% [45.9, 52.7]'   │ 'baseline'                       │ 0         │
+│ 9       │ 5000   │ 'semantic'       │ '52.7% [50.4, 55.2]' │ '29.6% [26.5, 32.5]'   │ '-19.7 [-23.2, -16.3]'           │ 0         │
+│ 10      │ 5000   │ 'semantic-0.6'   │ '57.2% [54.3, 60.0]' │ '44.9% [41.5, 48.2]'   │ '-4.4 [-7.8, -1.2]'              │ 0         │
+│ 11      │ 5000   │ 'hier-paragraph' │ '64.1% [61.1, 67.0]' │ '57.5% [54.1, 60.7]'   │ '+8.2 [5.4, 11.0]'               │ 0         │
+│ 12      │ 5000   │ 'hier-section'   │ '57.6% [54.5, 60.8]' │ '53.6% [50.4, 57.0]'   │ '+4.4 [0.7, 7.9]'                │ 0         │
+│ 13      │ 5000   │ 'hier-parent'    │ '58.1% [55.0, 61.3]' │ '54.3% [51.0, 57.7]'   │ '+5.1 [1.8, 8.5]'                │ 0         │
+└─────────┴────────┴──────────────────┴──────────────────────┴────────────────────────┴──────────────────────────────────┴───────────┘
+
+wrote results/retrieval.json

@@ -1,0 +1,21 @@
+{
+  "name": "chunking-experiment",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "retrieval": "tsx src/cli/retrieval.ts",
+    "answer": "tsx --env-file=.env src/cli/answer.ts",
+    "report": "tsx src/cli/report.ts",
+    "span-check": "tsx src/cli/span-check.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  }
+}

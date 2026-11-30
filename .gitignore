@@ -1,0 +1,6 @@
+node_modules
+.env
+data/download
+cache
+.DS_Store
+results/contexts
