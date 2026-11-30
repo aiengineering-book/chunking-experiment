@@ -42,7 +42,7 @@ npm run answer -- --budget 5000 --sample 100 --strategies fixed,recursive,semant
 
 Retrieval (849 questions) is in `results/retrieval.json` and `results/span-check.json`.
 
-Answering: 200 questions (every 4th-ish question, fixed), 5,000-char budget, `deepseek-flash`, temperature 0, scored with QASPER token F1 (best over annotators). 95% bootstrap intervals; differences are paired over the same questions.
+Answering: 200 questions (a fixed sample spread evenly through the list), 5,000-char budget, `deepseek-flash`, temperature 0, scored with QASPER token F1 (best over annotators). 95% bootstrap intervals; differences are paired over the same questions.
 
 | Strategy | Answer F1 | vs recursive | Evidence found in sample | "Unanswerable" replies |
 |---|---|---|---|---|
